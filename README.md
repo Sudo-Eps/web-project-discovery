@@ -110,4 +110,4 @@ Suggestions are welcome. Open an issue to describe what should change, and expla
 
 ## License
 
-Not yet specified.
+MIT License. See the [LICENSE](LICENSE) file for details.
