@@ -95,10 +95,10 @@ After building, review the code before presenting it. Check for:
 5. Links or scripts loaded from unknown sources.
 6. Unused dependencies or libraries.
 7. Missing HTTPS or insecure cookie settings when a login exists.
-8. Content-Security-Policy weaknesses: check the policy for unsafe-inline or unsafe-eval. If the page has inline scripts that the policy allows, report this as a weakness, because the policy does not block them.
-9. Line count: state the exact number of lines reviewed, compare it with the real file length from wc -l, and say clearly if any part was not reviewed.
+8. Content-Security-Policy (mandatory, every review): check the policy for unsafe-inline or unsafe-eval. Always list each one as a WEAKNESS in the report, even if no other issue is found. If the page has inline script or inline style, state that the policy allows them and that this is a weakness.
+9. Line count (mandatory, every review): run wc -l on each reviewed file and state the exact number. List every line range that was reviewed. Any range that was not reviewed must be listed as NOT REVIEWED.
 
-Report the findings in simple Taglish or English, as the user prefers. For each issue, say what it is, why it matters, and how it was fixed or what the user must do. If no issue is found, say so and explain what was checked.
+Report format (mandatory): start with a checklist of all nine Step 5 checks, each marked PASS, FAIL, WEAKNESS, or NOT APPLICABLE with a reason. Then list each issue: what it is, why it matters, and how it was fixed or what the user must do. If no issue is found, say so and explain what was checked. Do not skip any check. Write in simple Taglish or English, as the user prefers.
 
 
 ## Security review edge cases
