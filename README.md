@@ -39,55 +39,38 @@ The `SKILL.md` files have the same content. Each folder is separate so each app 
 
 ## Installation
 
-### Claude (app or website)
+Download only the file for your app. Do not download the whole repository.
 
-1. Download `SKILL.md` from this repository, or download the whole repository as a ZIP.
+| App | File to download | Where to upload it |
+|---|---|---|
+| Claude | `SKILL.md` (root folder) | Settings, then Capabilities, then Skills, then Add |
+| ChatGPT | `web-project-discovery-chatgpt.zip` (root folder) | Plugins, then Add, then New Plugin, then Choose file |
+| Gemini | `gemini/SKILL.md` | Customize, then Skills, then Upload skill |
+
+### Claude
+
+1. Download `SKILL.md`.
 2. In Claude, go to **Settings**, then **Capabilities**, then **Skills**.
-3. Tap **Add**, then select the `SKILL.md` file or the ZIP file.
+3. Tap **Add**, then select the `SKILL.md` file.
 4. Confirm that the skill shows as **Added**.
 
 ### ChatGPT
 
-1. Download `chatgpt/` as a ZIP. The ZIP must contain `plugin.json` and the `skills/` folder at its top level.
+1. Download `web-project-discovery-chatgpt.zip`.
 2. In ChatGPT, go to **Plugins**, then tap **Add**, then **New Plugin**.
-3. Select the ZIP file and tap **Add plugin**.
+3. Tap **Choose file** and select the ZIP you downloaded.
+4. Tap **Add plugin**.
 
-If ChatGPT shows an error about the plugin format, check that the ZIP contains `plugin.json` and `skills/web-project-discovery/SKILL.md` at the top level, not inside another folder.
+If you see an error about `plugin.json` or `skills/*/SKILL.md`, you selected the wrong ZIP. Use `web-project-discovery-chatgpt.zip`, not the repository ZIP.
 
 ### Gemini
 
-1. Open **Gemini**, then go to the skills or customize section.
-2. Select **Upload skill**.
-3. Upload the `gemini/` folder, or the `SKILL.md` file from that folder.
-4. Follow the prompts and confirm the upload.
+1. Download `gemini/SKILL.md`.
+2. Open Gemini, go to **Customize**, then **Skills**, then **Upload skill**.
+3. Select the `SKILL.md` file.
+4. Tap **Continue**.
 
-The skill name must be in kebab-case, and `SKILL.md` must be in the main folder. This version meets both requirements.
-
-### Install on a phone with Termux or Kali NetHunter
-
-Clone the repository:
-
-```bash
-git clone https://github.com/Sudo-Eps/web-project-discovery.git
-```
-
-Then copy the file for the app you use to your Downloads folder, so you can select it in the app's upload screen:
-
-```bash
-cp web-project-discovery/SKILL.md /sdcard/Download/SKILL.md
-```
-
-### Install on a laptop or PC
-
-Clone the repository with Git, or download it as a ZIP from GitHub and extract it. Then upload the file for your app as described above.
-
-### Claude Code (optional)
-
-```bash
-mkdir -p ~/.claude/skills
-cp -r web-project-discovery ~/.claude/skills/
-```
-
+Gemini does not accept ZIP files. It only accepts `.md`, `.txt`, `.pdf`, `.csv`, and `.py` files.
 ## How to use
 
 After the skill is added, start with a vague request, for example:
