@@ -95,6 +95,8 @@ After building, review the code before presenting it. Check for:
 5. Links or scripts loaded from unknown sources.
 6. Unused dependencies or libraries.
 7. Missing HTTPS or insecure cookie settings when a login exists.
+8. Content-Security-Policy weaknesses: check the policy for unsafe-inline or unsafe-eval. If the page has inline scripts that the policy allows, report this as a weakness, because the policy does not block them.
+9. Line count: state the exact number of lines reviewed, compare it with the real file length from wc -l, and say clearly if any part was not reviewed.
 
 Report the findings in simple Taglish or English, as the user prefers. For each issue, say what it is, why it matters, and how it was fixed or what the user must do. If no issue is found, say so and explain what was checked.
 
