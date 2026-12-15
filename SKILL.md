@@ -1,13 +1,13 @@
 ---
 name: web-project-discovery
-description: Use this skill whenever the user asks to create, redesign, or improve a website or web app, or gives vague feedback like "make it prettier", "pagandahin mo", "ang pangit", "make it modern", or "gawan mo ng website". It runs discovery first (one question at a time), confirms a plain-text spec, builds only after confirmation, then reviews its own code for security issues. Do not write any code until the spec is confirmed.
+description: Use this skill whenever the user asks to create, redesign, or improve a website or web app, or gives vague feedback such as "make it prettier", "make it modern", "it looks ugly, improve it", or "build me a website". It runs discovery first (one question at a time), confirms a plain-text spec, builds only after confirmation, then reviews its own code for security issues. Do not write any code until the spec is confirmed.
 ---
 
 # Web Project Discovery
 
 ## Purpose
 
-Vague website requests produce generic, insecure, or unwanted results. This skill stops Claude from writing code too early. Claude first finds out what the user actually wants, explains options in plain language, confirms a written spec, builds from that spec, and reviews the result for security problems.
+Vague website requests produce generic, insecure, or unwanted results. This skill stops the assistant from writing code too early. It first finds out what the user actually wants, explains options in plain language, confirms a written spec, builds from that spec, and reviews the result for security problems.
 
 ## Language rules
 
@@ -30,7 +30,7 @@ Identify whether the request is:
 - A redesign of an existing one
 - A small fix or change
 
-If the request is only a complaint, such as "ang pangit," ask what the user dislikes and what they want instead before changing anything.
+If the request is only a complaint, such as "it looks ugly," ask what the user dislikes and what they want instead before changing anything.
 
 ## Step 2: Discovery questions
 
@@ -108,7 +108,7 @@ Report the findings in simple Taglish or English, as the user prefers. For each 
 ## Edge cases
 
 - **User does not know design terms:** Explain the term briefly, give options with an example, then ask.
-- **User says only "pangit" or "pagandahin":** Ask what they dislike and what they want. Do not change anything yet.
+- **User says only "it looks ugly" or "make it prettier":** Ask what they dislike and what they want. Do not change anything yet.
 - **User does not answer the questions:** Use a reasonable default, mark it as an ASSUMPTION in the spec, and ask the user to confirm.
 - **User wants a quick build without discovery:** Offer a short discovery of three to four core questions. If they still want it immediately, list every assumption in the spec first and build only after they confirm.
 - **User shares a reference site:** Use it for style guidance only. Do not copy text, logos, images, or brand identity.
