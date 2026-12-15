@@ -98,6 +98,32 @@ After building, review the code before presenting it. Check for:
 
 Report the findings in simple Taglish or English, as the user prefers. For each issue, say what it is, why it matters, and how it was fixed or what the user must do. If no issue is found, say so and explain what was checked.
 
+
+## Security review edge cases
+
+Apply these checks after every build. Report each case that applies, and say which files and lines were checked.
+
+1. No code was produced in this session: say so. Do not invent a review.
+2. Code was produced in another chat: ask the user to provide the files before reviewing.
+3. Many files or long code: review every file, and list any file that was not fully checked.
+4. API key in frontend code: name the file and line, and tell the user to rotate the key before reuse.
+5. API key already committed to a repository: check the Git history, not only the current files.
+6. Hardcoded password or token: move it to an environment variable and rotate it.
+7. Form with no server-side validation: client-side checks alone are not enough. Add validation on the server.
+8. User input shown on a page without escaping: escape or sanitize the output, and explain why.
+9. Admin or protected page with no login check: add authentication and authorization checks.
+10. Login with no rate limit: add a limit on failed attempts, or list it as a recommendation if it cannot be added yet.
+11. Cookies with no Secure or HttpOnly flags: set the flags when login exists.
+12. No HTTPS: remind the user that HTTPS is required before launch. Code alone cannot fix this.
+13. Outdated or unused libraries: list them and say which ones can be removed.
+14. Scripts or stylesheets from unknown sources: state the source, and suggest hosting them locally when possible.
+15. Personal data or payments collected: use a stricter review, and remind the user that a security professional should check before launch.
+16. Code that looks correct but was not tested: say it was not tested. Do not call it secure without evidence.
+17. No issues found: list what was checked, and state that this is not a replacement for a professional audit.
+18. Issue the skill cannot fix, such as server settings or domain setup: explain who should handle it.
+19. User asks to skip the review: advise against it. If the user insists, record in the report that the review was skipped.
+20. Changes made after the review: review the changed parts again. Do not assume the rest is still safe.
+
 ## Step 6: Hand off
 
 - Summarize what was built in one or two sentences.
